@@ -16,7 +16,7 @@ Generic skills for coding agents, usable in any project.
 ## Install
 
 ```bash
-git clone <repo-url> https://github.com/israelcamp/rstack.git
+git clone https://github.com/israelcamp/rstack.git
 cd rstack
 ./install.sh
 ```
