@@ -2,10 +2,11 @@
 # Install raelstack pieces into ~/.claude (and ~/.local for fff).
 # Safe to run again; run it after `git pull` to update everything.
 #
-# Usage: ./install.sh [all|skills|fff|statusline]... [--no-shell]
+# Usage: ./install.sh [all|skills|fff|statusline|hooks]... [--no-shell]
 #   skills     link skills/* and CLAUDE.md into ~/.claude
 #   fff        install claude-fff (FFF-powered @ file picker) to ~/.local
 #   statusline link the status line script into ~/.claude and enable it
+#   hooks      link the usage guard hook into ~/.claude and enable it
 #   all        everything above (default)
 #   --no-shell with fff: do not edit shell startup files
 set -euo pipefail
@@ -40,6 +41,24 @@ install_skills() {
   link "$repo/CLAUDE.md" "$claude_dir/CLAUDE.md"
 }
 
+install_hooks() {
+  mkdir -p "$claude_dir/hooks"
+  link "$repo/hooks/usage-guard.sh" "$claude_dir/hooks/usage-guard.sh"
+  local settings="$claude_dir/settings.json"
+  local cmd='bash ~/.claude/hooks/usage-guard.sh'
+  if ! command -v jq >/dev/null; then
+    echo "skip  hooks need jq; install it (brew install jq) and run again"
+    return
+  fi
+  [ -f "$settings" ] || echo '{}' > "$settings"
+  jq --arg c "$cmd" '
+    reduce ("PostToolUse","UserPromptSubmit") as $e (.;
+      if any(.hooks[$e][]?.hooks[]?; .command == $c) then .
+      else .hooks[$e] += [{hooks: [{type: "command", command: $c}]}] end)
+  ' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
+  echo "ok    usage guard hooks in $settings"
+}
+
 install_fff() {
   bash "$repo/fff/install.sh" "${fff_args[@]+"${fff_args[@]}"}"
 }
@@ -68,7 +87,7 @@ install_statusline() {
 targets=(); fff_args=()
 for arg in "$@"; do
   case "$arg" in
-    all|skills|fff|statusline) targets+=("$arg") ;;
+    all|skills|fff|statusline|hooks) targets+=("$arg") ;;
     --no-shell) fff_args+=("$arg") ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; usage >&2; exit 1 ;;
@@ -84,5 +103,6 @@ want() {
 
 want skills && install_skills
 want statusline && install_statusline
+want hooks && install_hooks
 want fff && install_fff
 exit 0

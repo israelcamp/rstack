@@ -18,6 +18,7 @@ Generic skills for coding agents, usable in any project.
 - `skills/`: the skills above, linked into `~/.claude/skills/`.
 - `CLAUDE.md`: global rules, linked into `~/.claude/`.
 - `statusline/`: status line (model, effort, branch, context, cost, rate limits). Needs `jq`.
+- `hooks/`: `usage-guard.sh`, a hook that tells the agent to run `handoff` when the 5h or 7d usage window has less than 5% left. Needs `jq` and the status line (it reads the usage the status line caches).
 - `fff/`: `claude-fff`, a launcher that uses the FFF search library for Claude Code's `@` file picker.
 
 ## Install
@@ -25,13 +26,14 @@ Generic skills for coding agents, usable in any project.
 ```bash
 git clone https://github.com/israelcamp/rstack.git
 cd rstack
-./install.sh [all|skills|fff|statusline]... [--no-shell]
+./install.sh [all|skills|fff|statusline|hooks]... [--no-shell]
 ```
 
 With no argument it installs `all`. Pick one or more parts, for example `./install.sh skills statusline`.
 
 - `skills` links each skill and `CLAUDE.md` into `~/.claude/`.
 - `statusline` links `statusline-command.sh` into `~/.claude/` and sets `statusLine` in `settings.json`.
+- `hooks` links `usage-guard.sh` into `~/.claude/hooks/` and adds `PostToolUse` and `UserPromptSubmit` hooks to `settings.json`. It fires once per window and re-arms when the limit resets.
 - `fff` copies the app to `~/.local/share/claude-fff`, creates `~/.local/bin/claude-fff`, and installs Node.js and Claude Code if missing. `--no-shell` skips shell startup file changes. Override paths with `CLAUDE_FFF_INSTALL_DIR` and `CLAUDE_FFF_BIN_DIR`.
 
 Links never overwrite a real file that differs from the repo's copy.
@@ -43,7 +45,7 @@ git pull
 ./install.sh
 ```
 
-Skills, `CLAUDE.md` and the status line are links, so they update on `git pull`. `fff` is a copy, so rerun `./install.sh fff` after pulling (exit running `claude-fff` sessions first).
+Skills, `CLAUDE.md`, the status line and hooks are links, so they update on `git pull`. `fff` is a copy, so rerun `./install.sh fff` after pulling (exit running `claude-fff` sessions first).
 
 ## Other tools
 

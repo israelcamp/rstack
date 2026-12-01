@@ -8,6 +8,14 @@ five=$(j '.rate_limits.five_hour.used_percentage'); five_r=$(j '.rate_limits.fiv
 week=$(j '.rate_limits.seven_day.used_percentage'); week_r=$(j '.rate_limits.seven_day.resets_at')
 dir=$(j '.workspace.current_dir')
 
+# Cache usage for hooks/usage-guard.sh (hooks do not receive rate_limits).
+if [ -n "$five$week" ]; then
+  cache="$HOME/.claude/usage-cache.json"
+  jq -n --arg fu "$five" --arg fr "$five_r" --arg su "$week" --arg sr "$week_r" \
+    '{five_used: ($fu|tonumber?), five_resets_at: ($fr|tonumber?), seven_used: ($su|tonumber?), seven_resets_at: ($sr|tonumber?)}' \
+    > "$cache.tmp" 2>/dev/null && mv "$cache.tmp" "$cache"
+fi
+
 R=$'\e[0m'; DIM=$'\e[2m'; BOLD=$'\e[1m'
 CY=$'\e[36m'; MG=$'\e[35m'; GR=$'\e[32m'; YL=$'\e[33m'; RD=$'\e[31m'
 SEP=" ${DIM}│${R} "
