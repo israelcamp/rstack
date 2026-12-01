@@ -10,6 +10,7 @@ Generic skills for coding agents, usable in any project.
 | `describe` | Explain how a feature works in `docs/features/<feature>.md` (or `.html`).      |
 | `ctf`      | Cut the fluff: find and remove over-engineering.                               |
 | `wtt`      | What to test: agree on the tests before writing any.                           |
+| `break`    | Break the code on purpose and check if the tests catch it, and how fast.       |
 
 `CLAUDE.md` holds global rules loaded in every Claude Code session.
 
