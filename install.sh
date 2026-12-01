@@ -1,16 +1,28 @@
 #!/usr/bin/env bash
-# Link raelstack skills and global rules into ~/.claude.
-# Safe to run again. Never overwrites a real file or folder.
+# Install raelstack pieces into ~/.claude (and ~/.local for fff).
+# Safe to run again; run it after `git pull` to update everything.
+#
+# Usage: ./install.sh [all|skills|fff|statusline]... [--no-shell]
+#   skills     link skills/* and CLAUDE.md into ~/.claude
+#   fff        install claude-fff (FFF-powered @ file picker) to ~/.local
+#   statusline link the status line script into ~/.claude and enable it
+#   all        everything above (default)
+#   --no-shell with fff: do not edit shell startup files
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p "$HOME/.claude/skills"
+claude_dir="$HOME/.claude"
+
+usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; }
 
 link() {
   local src="$1" dst="$2"
   if [ -L "$dst" ]; then
     ln -sfn "$src" "$dst"
     echo "ok    $dst"
+  elif [ -e "$dst" ] && [ -f "$src" ] && cmp -s "$src" "$dst"; then
+    ln -sfn "$src" "$dst"
+    echo "ok    $dst (identical file replaced by link)"
   elif [ -e "$dst" ]; then
     echo "skip  $dst already exists and is not a link; move it away and run again"
   else
@@ -19,9 +31,58 @@ link() {
   fi
 }
 
-for dir in "$repo"/skills/*/; do
-  name="$(basename "$dir")"
-  link "$repo/skills/$name" "$HOME/.claude/skills/$name"
-done
+install_skills() {
+  mkdir -p "$claude_dir/skills"
+  for dir in "$repo"/skills/*/; do
+    name="$(basename "$dir")"
+    link "$repo/skills/$name" "$claude_dir/skills/$name"
+  done
+  link "$repo/CLAUDE.md" "$claude_dir/CLAUDE.md"
+}
 
-link "$repo/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+install_fff() {
+  bash "$repo/fff/install.sh" "${fff_args[@]+"${fff_args[@]}"}"
+}
+
+install_statusline() {
+  mkdir -p "$claude_dir"
+  link "$repo/statusline/statusline-command.sh" "$claude_dir/statusline-command.sh"
+  command -v jq >/dev/null || echo "warn  the status line needs jq; install it (brew install jq)"
+  local settings="$claude_dir/settings.json"
+  local cmd='bash ~/.claude/statusline-command.sh'
+  if [ ! -f "$settings" ]; then
+    printf '{\n  "statusLine": {"type": "command", "command": "%s"}\n}\n' "$cmd" > "$settings"
+    echo "added statusLine to $settings"
+  elif command -v jq >/dev/null; then
+    if [ "$(jq -r '.statusLine.command // empty' "$settings")" = "$cmd" ]; then
+      echo "ok    statusLine already set in $settings"
+    else
+      jq --arg c "$cmd" '.statusLine = {type: "command", command: $c}' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
+      echo "set   statusLine in $settings"
+    fi
+  else
+    echo "skip  could not edit $settings without jq; set statusLine.command to: $cmd"
+  fi
+}
+
+targets=(); fff_args=()
+for arg in "$@"; do
+  case "$arg" in
+    all|skills|fff|statusline) targets+=("$arg") ;;
+    --no-shell) fff_args+=("$arg") ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown option: $arg" >&2; usage >&2; exit 1 ;;
+  esac
+done
+[ ${#targets[@]} -gt 0 ] || targets=(all)
+
+want() {
+  local t
+  for t in "${targets[@]}"; do [ "$t" = all ] || [ "$t" = "$1" ] && return 0; done
+  return 1
+}
+
+want skills && install_skills
+want statusline && install_statusline
+want fff && install_fff
+exit 0

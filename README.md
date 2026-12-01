@@ -13,23 +13,37 @@ Generic skills for coding agents, usable in any project.
 
 `CLAUDE.md` holds global rules loaded in every Claude Code session.
 
+## What's included
+
+- `skills/`: the skills above, linked into `~/.claude/skills/`.
+- `CLAUDE.md`: global rules, linked into `~/.claude/`.
+- `statusline/`: status line (model, effort, branch, context, cost, rate limits). Needs `jq`.
+- `fff/`: `claude-fff`, a launcher that uses the FFF search library for Claude Code's `@` file picker.
+
 ## Install
 
 ```bash
 git clone https://github.com/israelcamp/rstack.git
 cd rstack
-./install.sh
+./install.sh [all|skills|fff|statusline]... [--no-shell]
 ```
 
-The script links each skill into `~/.claude/skills/` and `CLAUDE.md` into `~/.claude/`. It never overwrites existing files. Run it again after adding a new skill.
+With no argument it installs `all`. Pick one or more parts, for example `./install.sh skills statusline`.
+
+- `skills` links each skill and `CLAUDE.md` into `~/.claude/`.
+- `statusline` links `statusline-command.sh` into `~/.claude/` and sets `statusLine` in `settings.json`.
+- `fff` copies the app to `~/.local/share/claude-fff`, creates `~/.local/bin/claude-fff`, and installs Node.js and Claude Code if missing. `--no-shell` skips shell startup file changes. Override paths with `CLAUDE_FFF_INSTALL_DIR` and `CLAUDE_FFF_BIN_DIR`.
+
+Links never overwrite a real file that differs from the repo's copy.
 
 ## Update
 
 ```bash
 git pull
+./install.sh
 ```
 
-Links point at the repo, so changes apply right away.
+Skills, `CLAUDE.md` and the status line are links, so they update on `git pull`. `fff` is a copy, so rerun `./install.sh fff` after pulling (exit running `claude-fff` sessions first).
 
 ## Other tools
 
