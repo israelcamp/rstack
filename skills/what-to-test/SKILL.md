@@ -46,7 +46,7 @@ For each test:
 
 Then list what you will **not** test, and why, in one line each.
 
-If a [goal](../goal/SKILL.md) plan exists, write the list in its **Tests** section. Otherwise, show it in the chat.
+If a [spec](../spec/SKILL.md) plan exists, write the list in its **Tests** section. Otherwise, show it in the chat.
 
 ### 3. Agree
 

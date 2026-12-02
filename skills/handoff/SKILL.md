@@ -20,12 +20,12 @@ Write a file that lets someone with no access to this conversation pick up the t
 ### 1. Collect the state
 
 - Check the branch, commits made during this task, and uncommitted changes.
-- Check whether a plan exists in `.goals/` (from the [goal](../goal/SKILL.md) skill). If one does, use it as the reference, and tick any finished steps in it.
+- Check whether a plan exists in `.specs/` (from the [spec](../spec/SKILL.md) skill). If one does, use it as the reference, and tick any finished steps in it.
 - Run the tests or checks only if they are quick and only read. Otherwise write "not run."
 
 ### 2. Write the handoff file
 
-Save it as `.handoffs/<task-name>.md` at the project root. `<task-name>` is a short kebab-case name for the task. If a goal plan exists, use the same name. If the file already exists, update it instead of creating a new one. The handoff file belongs in git.
+Save it as `.handoffs/<task-name>.md` at the project root. `<task-name>` is a short kebab-case name for the task. If a spec plan exists, use the same name. If the file already exists, update it instead of creating a new one. The handoff file belongs in git.
 
 Use this template and skip sections that do not apply:
 
@@ -33,7 +33,7 @@ Use this template and skip sections that do not apply:
 # Handoff: <Task name>
 
 **Date:** <YYYY-MM-DD>
-**Plan:** <link to .goals/<task-name>.md, or "none">
+**Plan:** <link to .specs/<task-name>.md, or "none">
 **Branch:** <branch name>
 
 ## Goal

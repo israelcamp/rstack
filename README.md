@@ -5,7 +5,7 @@ Generic skills for coding agents, usable in any project.
 | Skill           | What it does                                                                   |
 | --------------- | ------------------------------------------------------------------------------ |
 | `reword`        | Restate a request in plain, unambiguous words before doing any work.           |
-| `goal`          | Understand a task and write a plan to `.goals/<task>.md` before changing code. |
+| `spec`          | Understand a task and write a plan to `.specs/<task>.md` before changing code. |
 | `handoff`       | Pause a task and write `.handoffs/<task>.md` so someone else can continue.     |
 | `describe`      | Explain how a feature works in `docs/features/<feature>.md` (or `.html`).      |
 | `cut-the-fluff` | Cut the fluff: find and remove over-engineering.                               |

@@ -1,9 +1,9 @@
 ---
-name: goal
-description: Understand a task fully and write a plan to a file before any code changes. Covers what changes, where, how, in what order, and the consequences. Use when the user types /goal or asks to plan a task before doing it.
+name: spec
+description: Understand a task fully and write a plan to a file before any code changes. Covers what changes, where, how, in what order, and the consequences. Use when the user types /spec or asks to plan a task before doing it.
 ---
 
-# Goal
+# Spec
 
 Turn the user's request into a clear plan, saved to a file. Do not do the task. Stop at the plan and wait for approval.
 
@@ -19,11 +19,14 @@ These apply until the user approves the plan:
 
 ### 1. Understand the request
 
-Follow the [reword](../reword/SKILL.md) skill: restate the request, its scope, your assumptions, and your questions. Talk with the user until they confirm it. Do not go on to step 2 until they do.
+Follow the [reword](../reword/SKILL.md) skill: restate the request, its scope, your assumptions, and your questions.
+
+- If you have questions, or the request can be read more than one way, talk with the user until they confirm it. Do not go on to step 2 until they do.
+- Otherwise, state the restatement and your assumptions, and go on to step 2 without waiting. The user can still correct them when they review the plan.
 
 ### 2. Agree on how far to explore
 
-Ask the user: "Where should I look?" Accept answers like specific files, a folder, a feature, or "search everything."
+If the user already named places to look, or the request makes them clear, say where you will look and start. Otherwise, ask the user: "Where should I look?" Accept answers like specific files, a folder, a feature, or "search everything."
 
 - If the user names places, start there. Go further only when you must, and say why.
 - If you find that a smaller set of files is enough, tell the user which ones and why. Do not read the rest.
@@ -41,7 +44,7 @@ For a small task, keep the plan short. Skip any section that does not apply.
 
 ### 4. Write the plan file
 
-Save it as `.goals/<task-name>.md` at the project root. `<task-name>` is a short kebab-case name for the task, like `add-csv-export.md`. If the file already exists, ask before you overwrite it. The plan file belongs in git. Commit it together with the work.
+Save it as `.specs/<task-name>.md` at the project root. `<task-name>` is a short kebab-case name for the task, like `add-csv-export.md`. If the file already exists, ask before you overwrite it. The plan file belongs in git. Commit it together with the work.
 
 Fill the **Tests** section by following the [what-to-test](../what-to-test/SKILL.md) skill.
 
@@ -98,7 +101,7 @@ After approval, the read-only rules no longer apply. Keep the plan file current:
 
 - Tick each step in **Order** (`- [x]`) when it is done.
 - Write or change only the tests listed in **Tests**. Ask before adding any other.
-- If something comes up that the plan did not cover, stop and tell the user. Update the plan only after they agree.
+- If something comes up that changes the scope, the approach, the consequences, or the tests in the plan, stop and tell the user. Update the plan only after they agree. Small details the plan did not spell out, such as imports, helpers, or exact locations, do not need a stop.
 - When resuming in a new session, read the plan file first and continue from the first unticked step.
 
 ### 7. Cut the fluff before finishing
