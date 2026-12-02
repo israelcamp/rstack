@@ -114,18 +114,48 @@ chmod +x "$temp_dir/claude-fff"
 cp "$temp_dir/claude-fff" "$bin_dir/claude-fff"
 
 if [[ "$update_shell" = 1 ]]; then
-  # Configure both supported shells, including login bash on macOS.
-  for profile in "${ZDOTDIR:-$HOME}/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile"; do
-    path_line=$(printf 'export PATH=%q:"$PATH" # claude-fff PATH' "$bin_dir")
-    if ! grep -qxF "$path_line" "$profile" 2>/dev/null; then
-      [[ ! -e "$profile" ]] || cp -p "$profile" "$profile.claude-fff-backup-$(date +%Y%m%d%H%M%S)"
-      if [[ -f "$profile" ]]; then
-        sed '/# claude-fff PATH$/d' "$profile" > "$temp_dir/profile"
-        cat "$temp_dir/profile" > "$profile"
-      fi
-      printf '\n%s\n' "$path_line" >> "$profile"
+  # Ask only when someone can answer; otherwise keep the current choice.
+  make_default=
+  if [[ -t 0 ]]; then
+    read -r -p 'Make "claude" start claude-fff, and "claude-normal" start plain Claude Code? [y/N] ' answer || answer=
+    case "$answer" in [yY]*) make_default=1 ;; *) make_default=0 ;; esac
+  fi
+
+  # Replace the profile lines tagged "# claude-fff <tag>" with the given lines (none: remove them).
+  backup_stamp=$(date +%Y%m%d%H%M%S)
+  set_profile_lines() {
+    local profile=$1 tag=$2 wanted current backup
+    shift 2
+    wanted=$(printf '%s\n' "$@")
+    current=$(grep -e "# claude-fff $tag\$" "$profile" 2>/dev/null || true)
+    [[ "$current" != "$wanted" ]] || return 0
+    backup="$profile.claude-fff-backup-$backup_stamp"
+    [[ ! -e "$profile" || -e "$backup" ]] || cp -p "$profile" "$backup"
+    if [[ -f "$profile" ]]; then
+      sed "/# claude-fff $tag\$/d" "$profile" > "$temp_dir/profile"
+      cat "$temp_dir/profile" > "$profile"
     fi
+    [[ $# -eq 0 ]] || printf '\n%s\n' "$wanted" >> "$profile"
+  }
+
+  # Configure both supported shells, including login bash on macOS.
+  path_line=$(printf 'export PATH=%q:"$PATH" # claude-fff PATH' "$bin_dir")
+  default_lines=(
+    'claude() { claude-fff "$@"; } # claude-fff default'
+    'claude-normal() { command claude "$@"; } # claude-fff default'
+  )
+  for profile in "${ZDOTDIR:-$HOME}/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile"; do
+    set_profile_lines "$profile" PATH "$path_line"
+    case "$make_default" in
+      1) set_profile_lines "$profile" default "${default_lines[@]}" ;;
+      0) set_profile_lines "$profile" default ;;
+    esac
   done
 fi
-printf '\nInstalled! Open a new terminal, then run:\n  cd /path/to/project\n  claude-fff\n\nFor this terminal, run:\n  export PATH=%q:"$PATH"\n' "$bin_dir"
+if [[ "${make_default:-}" = 1 ]]; then
+  printf '\nInstalled! Open a new terminal, then run "claude" (FFF) or "claude-normal" (plain) from your project.\n'
+else
+  printf '\nInstalled! Open a new terminal, then run:\n  cd /path/to/project\n  claude-fff\n'
+fi
+printf '\nFor this terminal, run:\n  export PATH=%q:"$PATH"\n' "$bin_dir"
 echo 'Claude Code will ask you to sign in if needed.'

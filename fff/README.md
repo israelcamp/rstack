@@ -44,13 +44,16 @@ Both paths must be absolute. `--no-shell` skips shell startup changes; add the c
 
 The launcher configures the picker automatically for its session with Claude Code's [`--settings` option](https://code.claude.com/docs/en/cli-reference). Existing user and project settings are preserved. No per-project setup is needed. Use `claude` for a regular session without FFF.
 
-If you prefer FFF every time, optionally add this function to your shell startup file:
+When run in a terminal, the installer asks whether `claude` should start FFF by default. If you answer yes, it adds these lines, tagged `# claude-fff default`, to the same shell startup files:
 
 ```sh
-claude() { claude-fff "$@"; }
+claude() { claude-fff "$@"; } # claude-fff default
+claude-normal() { command claude "$@"; } # claude-fff default
 ```
 
-The launcher invokes the underlying Claude executable directly. Use `command claude` to bypass the function.
+Then `claude` starts a session with FFF and `claude-normal` starts plain Claude Code. Rerun the installer and answer no to remove them. When the installer cannot ask (no terminal), it leaves your earlier choice unchanged. `--no-shell` skips the question.
+
+The launcher invokes the underlying Claude executable directly, so the `claude` function does not call itself.
 
 Migrating from the old manual setup: remove your old machine-specific `claude` function and manually added `fileSuggestion` settings.
 
@@ -145,7 +148,7 @@ rm -rf "$HOME/.local/share/claude-fff"
 rm -f "$HOME/.local/bin/claude-fff"
 ```
 
-Remove lines marked `# claude-fff PATH` from your shell startup files and any optional `claude` function you added. Use your custom paths if applicable. Claude Code and its configuration are retained; see [Anthropic's uninstall instructions](https://code.claude.com/docs/en/setup#uninstall-claude-code) to remove Claude Code too.
+Remove lines marked `# claude-fff PATH` from your shell startup files and lines marked `# claude-fff default`. Use your custom paths if applicable. Claude Code and its configuration are retained; see [Anthropic's uninstall instructions](https://code.claude.com/docs/en/setup#uninstall-claude-code) to remove Claude Code too.
 
 ## References
 
