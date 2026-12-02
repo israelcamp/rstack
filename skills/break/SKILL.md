@@ -25,7 +25,7 @@ Put realistic bugs into the code, one at a time, in a throwaway copy. Run the pr
 - Never edit tests, test fixtures, test config, CI files, lint or type config to make a break. Only change the code under test.
 - Only break local or test data. Never touch real databases, external services, or shared environments. Never push.
 - Never commit. The user decides what to commit. This includes `.break/system.md` and the reports.
-- Do not add or change tests for breaks that were not caught. Suggest them, then follow the [wtt](../wtt/SKILL.md) skill if the user wants them.
+- Do not add or change tests for breaks that were not caught. Suggest them, then follow the [what-to-test](../what-to-test/SKILL.md) skill if the user wants them.
 - One break is one small change in one place, like a real mistake. Do not stack breaks.
 
 ## Files
@@ -132,7 +132,7 @@ Add new blind spots to **Known blind spots** in `.break/system.md`. Remove ones 
 
 ### 8. Tell the user
 
-Give the report path, the caught count, the slowest catch, and the survivors in one line each. Remind them nothing was committed. If there are survivors, ask if they want to plan tests for them with the wtt skill.
+Give the report path, the caught count, the slowest catch, and the survivors in one line each. Remind them nothing was committed. If there are survivors, ask if they want to plan tests for them with the what-to-test skill.
 
 ## Steps for `/break update`
 

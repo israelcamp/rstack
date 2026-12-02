@@ -43,7 +43,7 @@ For a small task, keep the plan short. Skip any section that does not apply.
 
 Save it as `.goals/<task-name>.md` at the project root. `<task-name>` is a short kebab-case name for the task, like `add-csv-export.md`. If the file already exists, ask before you overwrite it. The plan file belongs in git. Commit it together with the work.
 
-Fill the **Tests** section by following the [wtt](../wtt/SKILL.md) skill.
+Fill the **Tests** section by following the [what-to-test](../what-to-test/SKILL.md) skill.
 
 Use this template:
 
@@ -79,7 +79,7 @@ For each change:
 - <Risks, and anything that is hard to undo.>
 
 ## Tests
-<The test list agreed with the user using the wtt skill.>
+<The test list agreed with the user using the what-to-test skill.>
 
 ## Done when
 - <How we check it works: tests, commands, or behavior to see.>
@@ -103,4 +103,4 @@ After approval, the read-only rules no longer apply. Keep the plan file current:
 
 ### 7. Cut the fluff before finishing
 
-When all steps are ticked, run the [ctf](../ctf/SKILL.md) skill on the changes made for this task. Only after that, tell the user the task is done.
+When all steps are ticked, run the [cut-the-fluff](../cut-the-fluff/SKILL.md) skill on the changes made for this task. Only after that, tell the user the task is done.

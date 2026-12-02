@@ -1,6 +1,6 @@
 ---
-name: ctf
-description: Cut the fluff. Find and remove over-engineering in code, such as extra conditionals, fallbacks, defensive checks, unrequested features, and needless abstractions. Use when the user types /ctf, or asks to cut fluff, simplify, or remove over-engineering.
+name: cut-the-fluff
+description: Cut the fluff. Find and remove over-engineering in code, such as extra conditionals, fallbacks, defensive checks, unrequested features, and needless abstractions. Use when the user types /cut-the-fluff, or asks to cut fluff, simplify, or remove over-engineering.
 ---
 
 # Cut the fluff

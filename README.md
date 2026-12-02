@@ -2,15 +2,15 @@
 
 Generic skills for coding agents, usable in any project.
 
-| Skill      | What it does                                                                   |
-| ---------- | ------------------------------------------------------------------------------ |
-| `reword`   | Restate a request in plain, unambiguous words before doing any work.           |
-| `goal`     | Understand a task and write a plan to `.goals/<task>.md` before changing code. |
-| `handoff`  | Pause a task and write `.handoffs/<task>.md` so someone else can continue.     |
-| `describe` | Explain how a feature works in `docs/features/<feature>.md` (or `.html`).      |
-| `ctf`      | Cut the fluff: find and remove over-engineering.                               |
-| `wtt`      | What to test: agree on the tests before writing any.                           |
-| `break`    | Break the code on purpose and check if the tests catch it, and how fast.       |
+| Skill           | What it does                                                                   |
+| --------------- | ------------------------------------------------------------------------------ |
+| `reword`        | Restate a request in plain, unambiguous words before doing any work.           |
+| `goal`          | Understand a task and write a plan to `.goals/<task>.md` before changing code. |
+| `handoff`       | Pause a task and write `.handoffs/<task>.md` so someone else can continue.     |
+| `describe`      | Explain how a feature works in `docs/features/<feature>.md` (or `.html`).      |
+| `cut-the-fluff` | Cut the fluff: find and remove over-engineering.                               |
+| `what-to-test`  | What to test: agree on the tests before writing any.                           |
+| `break`         | Break the code on purpose and check if the tests catch it, and how fast.       |
 
 `CLAUDE.md` holds global rules loaded in every Claude Code session.
 

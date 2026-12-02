@@ -1,6 +1,6 @@
 ---
-name: wtt
-description: What to test. Plan with the user which tests to add, change, or remove before writing any test code. Use when the user types /wtt, asks what to test, or when a task needs tests.
+name: what-to-test
+description: What to test. Plan with the user which tests to add, change, or remove before writing any test code. Use when the user types /what-to-test, asks what to test, or when a task needs tests.
 ---
 
 # What to test
