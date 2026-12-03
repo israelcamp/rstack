@@ -7,6 +7,7 @@ ctx=$(j '.context_window.used_percentage'); cost=$(j '.cost.total_cost_usd')
 five=$(j '.rate_limits.five_hour.used_percentage'); five_r=$(j '.rate_limits.five_hour.resets_at')
 week=$(j '.rate_limits.seven_day.used_percentage'); week_r=$(j '.rate_limits.seven_day.resets_at')
 dir=$(j '.workspace.current_dir')
+cache_exp=$(j '.prompt_cache.expires_at'); cache_ttl=$(j '.prompt_cache.ttl')
 
 # Cache usage for hooks/usage-guard.sh (hooks do not receive rate_limits).
 if [ -n "$five$week" ]; then
@@ -41,6 +42,16 @@ out="${BOLD}${CY}◆ ${model:-?}${R}"
 branch=$(git -C "${dir:-.}" branch --show-current 2>/dev/null)
 [ -n "$branch" ] && out+=" ${DIM}⎇ ${branch}${R}"
 out+="${SEP}$(meter ctx "${ctx:-0}")"
+if [ -n "$cache_exp" ]; then
+  left=$(( cache_exp - $(date +%s) ))
+  case "$cache_ttl" in 1h) ttl_s=3600 ;; *) ttl_s=300 ;; esac
+  if [ "$left" -le 0 ]; then out+="${SEP}${RD}❄ cold${R}"
+  else
+    if [ "$left" -ge 60 ]; then t="$(( left / 60 ))m"; else t="${left}s"; fi
+    if [ $(( left * 5 )) -lt "$ttl_s" ]; then c=$YL; else c=$GR; fi
+    out+="${SEP}${c}● cache ${t}${R}"
+  fi
+fi
 [ -n "$cost" ] && out+="${SEP}${YL}$(printf '$%.2f' "$cost")${R}"
 [ -n "$five" ] && out+="${SEP}$(meter 5h "$five" "$five_r" '%H:%M')"
 [ -n "$week" ] && out+="${SEP}$(meter 7d "$week" "$week_r" '%a %d %H:%M')"

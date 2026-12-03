@@ -70,13 +70,13 @@ install_statusline() {
   local settings="$claude_dir/settings.json"
   local cmd='bash ~/.claude/statusline-command.sh'
   if [ ! -f "$settings" ]; then
-    printf '{\n  "statusLine": {"type": "command", "command": "%s"}\n}\n' "$cmd" > "$settings"
+    printf '{\n  "statusLine": {"type": "command", "command": "%s", "refreshInterval": 30}\n}\n' "$cmd" > "$settings"
     echo "added statusLine to $settings"
   elif command -v jq >/dev/null; then
-    if [ "$(jq -r '.statusLine.command // empty' "$settings")" = "$cmd" ]; then
+    if [ "$(jq -r '"\(.statusLine.command) \(.statusLine.refreshInterval)"' "$settings")" = "$cmd 30" ]; then
       echo "ok    statusLine already set in $settings"
     else
-      jq --arg c "$cmd" '.statusLine = {type: "command", command: $c}' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
+      jq --arg c "$cmd" '.statusLine = {type: "command", command: $c, refreshInterval: 30}' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
       echo "set   statusLine in $settings"
     fi
   else
