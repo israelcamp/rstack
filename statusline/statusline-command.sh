@@ -18,6 +18,10 @@ if [ -n "$five$week" ]; then
     > "$cache.tmp" 2>/dev/null && mv "$cache.tmp" "$cache"
 fi
 
+# Heartbeat and cache expiry for hooks/cache-warmer.sh.
+[ -n "$REX_BLOCK" ] && mkdir -p "$HOME/.claude/cache-warmer" &&
+  echo "$cache_exp $cache_ttl" > "$HOME/.claude/cache-warmer/${REX_BLOCK#block:}.cache"
+
 R=$'\e[0m'; DIM=$'\e[2m'; BOLD=$'\e[1m'
 CY=$'\e[36m'; MG=$'\e[35m'; GR=$'\e[32m'; YL=$'\e[33m'; RD=$'\e[31m'
 SEP=" ${DIM}│${R} "

@@ -6,7 +6,7 @@
 #   skills     link skills/* and CLAUDE.md into ~/.claude
 #   fff        install claude-fff (FFF-powered @ file picker) to ~/.local
 #   statusline link the status line script into ~/.claude and enable it
-#   hooks      link the usage guard hook into ~/.claude and enable it
+#   hooks      link the usage guard and cache warmer hooks into ~/.claude and enable them
 #   all        everything above (default)
 #   --no-shell with fff: do not edit shell startup files
 set -euo pipefail
@@ -44,19 +44,21 @@ install_skills() {
 install_hooks() {
   mkdir -p "$claude_dir/hooks"
   link "$repo/hooks/usage-guard.sh" "$claude_dir/hooks/usage-guard.sh"
+  link "$repo/hooks/cache-warmer.sh" "$claude_dir/hooks/cache-warmer.sh"
   local settings="$claude_dir/settings.json"
-  local cmd='bash ~/.claude/hooks/usage-guard.sh'
   if ! command -v jq >/dev/null; then
     echo "skip  hooks need jq; install it (brew install jq) and run again"
     return
   fi
   [ -f "$settings" ] || echo '{}' > "$settings"
-  jq --arg c "$cmd" '
-    reduce ("PostToolUse","UserPromptSubmit") as $e (.;
-      if any(.hooks[$e][]?.hooks[]?; .command == $c) then .
-      else .hooks[$e] += [{hooks: [{type: "command", command: $c}]}] end)
+  jq '
+    def add($e; $c): if any(.hooks[$e][]?.hooks[]?; .command == $c) then .
+      else .hooks[$e] += [{hooks: [{type: "command", command: $c}]}] end;
+    "bash ~/.claude/hooks/usage-guard.sh" as $g | "bash ~/.claude/hooks/cache-warmer.sh" as $w
+    | add("PostToolUse"; $g) | add("UserPromptSubmit"; $g)
+    | add("SessionStart"; $w) | add("UserPromptSubmit"; $w) | add("Stop"; $w)
   ' "$settings" > "$settings.tmp" && mv "$settings.tmp" "$settings"
-  echo "ok    usage guard hooks in $settings"
+  echo "ok    usage guard and cache warmer hooks in $settings"
 }
 
 install_fff() {
