@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Keep the prompt cache of an open Claude Code session warm.
 # Hook (SessionStart, UserPromptSubmit, Stop) plus a background watcher, one per
-# Rex pane. When the 1h cache has less than 10 min left, the watcher types
+# Rex pane. When the 1h cache has less than 20 min left, the watcher types
 # "say only hi" into the pane. It only pings when:
 #   - a real prompt was sent since the session started or was cleared,
 #   - that prompt was less than 3 h ago,
@@ -10,7 +10,7 @@
 # every 30 s; the watcher exits when that file goes stale (Claude closed).
 # Needs jq, Rex (REX_BLOCK) and statusline/statusline-command.sh.
 PING="say only hi"
-LEFT=600       # ping when fewer seconds than this are left
+LEFT=1200      # ping when fewer seconds than this are left
 IDLE=10800     # stop pinging this long after the last real prompt
 STALE=120      # status line silent this long: Claude is gone
 
