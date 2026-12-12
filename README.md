@@ -11,6 +11,7 @@ Generic skills for coding agents, usable in any project.
 | `cut-the-fluff` | Cut the fluff: find and remove over-engineering.                               |
 | `what-to-test`  | What to test: agree on the tests before writing any.                           |
 | `break`         | Break the code on purpose and check if the tests catch it, and how fast.       |
+| `cache-warmer`  | Turn the cache warmer hook off or on for the current session.                  |
 
 `CLAUDE.md` holds global rules loaded in every Claude Code session.
 
@@ -20,7 +21,7 @@ Generic skills for coding agents, usable in any project.
 - `CLAUDE.md`: global rules, linked into `~/.claude/`.
 - `statusline/`: status line (model, effort, branch, context, prompt cache warmth and time left, cost, rate limits). Refreshes every 30 s so the cache countdown moves while idle. Needs `jq`.
 - `hooks/`: `usage-guard.sh`, a hook that tells the agent to run `handoff` when the 5h or 7d usage window has less than 5% left. Needs `jq` and the status line (it reads the usage the status line caches).
-- `hooks/`: `cache-warmer.sh`, keeps the 1h prompt cache of an open session warm. When less than 20 min are left it types `say only hi` into the session's Rex pane. It only pings after a real prompt since the session started or was cleared, for up to 3 h after the last one, and only when Claude is idle and the input box is empty. Needs `jq`, Rex and the status line.
+- `hooks/`: `cache-warmer.sh`, keeps the 1h prompt cache of an open session warm. When less than 20 min are left it types `say only hi` into the session's Rex pane. It only pings after a real prompt since the session started or was cleared, for up to 3 h after the last one, and only when Claude is idle and the input box is empty. Needs `jq`, Rex and the status line. Turn it off for a session with `/cache-warmer off` (back with `/cache-warmer on`); Claude also turns it off when you say you will be away. It stays off until `on` or a new `claude` starts in that pane.
 - `fff/`: `claude-fff`, a launcher that uses the FFF search library for Claude Code's `@` file picker.
 
 ## Install
