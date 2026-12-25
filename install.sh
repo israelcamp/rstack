@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
-# Install raelstack pieces into ~/.claude (and ~/.local for fff).
+# Install raelstack pieces into ~/.claude (and ~/.local for bin and fff).
 # Safe to run again; run it after `git pull` to update everything.
 #
-# Usage: ./install.sh [all|skills|fff|statusline|hooks]... [--no-shell]
+# Usage: ./install.sh [all|skills|bin|fff|statusline|hooks]... [--no-shell]
 #   skills     link skills/* and CLAUDE.md into ~/.claude
+#   bin        link claude-chrome (claude-fff with Chrome on, code mode off) into ~/.local/bin
 #   fff        install claude-fff (FFF-powered @ file picker) to ~/.local
 #   statusline link the status line script into ~/.claude and enable it
 #   hooks      link the usage guard, cache warmer and tab reset hooks into ~/.claude and enable them
-#   all        everything above (default)
+#   all        everything above (default); asks before adding claude-chrome
 #   --no-shell with fff: do not edit shell startup files
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")" && pwd)"
 claude_dir="$HOME/.claude"
 
-usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; }
 
 link() {
   local src="$1" dst="$2"
@@ -39,6 +40,22 @@ install_skills() {
     link "$repo/skills/$name" "$claude_dir/skills/$name"
   done
   link "$repo/CLAUDE.md" "$claude_dir/CLAUDE.md"
+}
+
+install_bin() {
+  local dst="$HOME/.local/bin/claude-chrome" answer
+  # With "all", ask first; if no one can answer, keep the current choice.
+  if [[ " ${targets[*]} " != *" bin "* ]]; then
+    if [ -t 0 ]; then
+      read -r -p 'Add "claude-chrome", which starts claude-fff with Chrome on and code mode off? [y/N] ' answer || answer=
+      case "$answer" in [yY]*) ;; *) echo "skip  claude-chrome"; return ;; esac
+    elif [ ! -L "$dst" ]; then
+      echo "skip  claude-chrome; run ./install.sh bin to add it"
+      return
+    fi
+  fi
+  mkdir -p "$HOME/.local/bin"
+  link "$repo/bin/claude-chrome" "$dst"
 }
 
 install_hooks() {
@@ -93,7 +110,7 @@ install_statusline() {
 targets=(); fff_args=()
 for arg in "$@"; do
   case "$arg" in
-    all|skills|fff|statusline|hooks) targets+=("$arg") ;;
+    all|skills|bin|fff|statusline|hooks) targets+=("$arg") ;;
     --no-shell) fff_args+=("$arg") ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown option: $arg" >&2; usage >&2; exit 1 ;;
@@ -111,4 +128,5 @@ want skills && install_skills
 want statusline && install_statusline
 want hooks && install_hooks
 want fff && install_fff
+want bin && install_bin
 exit 0

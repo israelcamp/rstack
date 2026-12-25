@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Start claude-fff with Claude in Chrome on and code mode off.
+CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0 exec claude-fff --chrome "$@"
