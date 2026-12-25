@@ -12,6 +12,7 @@ Generic skills for coding agents, usable in any project.
 | `what-to-test`  | What to test: agree on the tests before writing any.                           |
 | `break`         | Break the code on purpose and check if the tests catch it, and how fast.       |
 | `cache-warmer`  | Turn the cache warmer hook off or on for the current session.                  |
+| `subagent-mode` | Set when a repo's agents use subagents: `always <max>` or `when-asked`.         |
 
 `CLAUDE.md` holds global rules loaded in every Claude Code session.
 
