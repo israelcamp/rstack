@@ -54,4 +54,4 @@ Ask: "Are these the right tests?" Update the list until the user approves it.
 
 ### 4. Write and run
 
-Write only the approved tests. Run them and report the results. If something comes up that the list did not cover, stop and ask.
+Write only the approved tests. For a bug fix, run the test without the fix first and confirm it fails because of the bug. Then run the tests with the change in place and report the results. If something comes up that the list did not cover, stop and ask.

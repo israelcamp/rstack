@@ -18,6 +18,8 @@ For the rest of this session, behave as an orchestrator that invokes subagents b
 
 Prefer Sonnet. Use Opus only when the task clearly needs it; when in doubt, use Sonnet.
 
+Ask each subagent for a short report: the result, the files changed, the checks run and whether they passed, and open problems. No long output or pasted code.
+
 Only do the job yourself if you are sure it consists of at most 3 easy, fast steps.
 
 ## Scope

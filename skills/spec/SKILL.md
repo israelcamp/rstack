@@ -24,13 +24,13 @@ Follow the [reword](../reword/SKILL.md) skill: restate the request, its scope, y
 - If you have questions, or the request can be read more than one way, talk with the user until they confirm it. Do not go on to step 2 until they do.
 - Otherwise, state the restatement and your assumptions, and go on to step 2 without waiting. The user can still correct them when they review the plan.
 
-### 2. Agree on how far to explore
+### 2. Explore the code
 
-If the user already named places to look, or the request makes them clear, say where you will look and start. Otherwise, ask the user: "Where should I look?" Accept answers like specific files, a folder, a feature, or "search everything."
+Find the relevant code yourself. Do not ask the user where to look.
 
 - If the user names places, start there. Go further only when you must, and say why.
 - If you find that a smaller set of files is enough, tell the user which ones and why. Do not read the rest.
-- If the user says nothing, explore only as much as the task needs.
+- Otherwise, explore only as much as the task needs.
 
 ### 3. Rate complexity
 
@@ -85,7 +85,7 @@ For each change:
 <The test list agreed with the user using the what-to-test skill.>
 
 ## Done when
-- <How we check it works: tests, commands, or behavior to see.>
+- <A check with a clear pass or fail: a test, a command, or behavior to see.>
 
 ## Open questions
 - <Anything still unknown.>
@@ -104,6 +104,12 @@ After approval, the read-only rules no longer apply. Keep the plan file current:
 - If something comes up that changes the scope, the approach, the consequences, or the tests in the plan, stop and tell the user. Update the plan only after they agree. Small details the plan did not spell out, such as imports, helpers, or exact locations, do not need a stop.
 - When resuming in a new session, read the plan file first and continue from the first unticked step.
 
-### 7. Cut the fluff before finishing
+### 7. Cut, review, and check before finishing
 
-When all steps are ticked, run the [cut-the-fluff](../cut-the-fluff/SKILL.md) skill on the changes made for this task. Only after that, tell the user the task is done.
+When all steps are ticked:
+
+1. Run the [cut-the-fluff](../cut-the-fluff/SKILL.md) skill on the changes made for this task.
+2. For a Medium or Large task, start one subagent to review the work. This skill is the user's request for it. Give it the plan file path and how to see the changes, not your reasoning. Ask it to edit nothing, to check that every requirement in the plan is implemented and every test in **Tests** exists, and to report only gaps that affect correctness, not style. Fix the real gaps. The rules in step 6 still apply.
+3. Run every check in **Done when**. If one fails, fix the cause and run it again. If you cannot fix it, tell the user.
+
+Only after that, tell the user the task is done. Show each check with its result, and say which ones you could not run and why.

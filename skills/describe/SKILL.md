@@ -1,6 +1,6 @@
 ---
 name: describe
-description: Explain how a feature works, with examples, diagrams, how to run it, inputs, outputs, errors, logs, and critical steps. Writes Markdown, or HTML when that is easier to read. Use when the user types /describe, or asks how a feature works or for documentation of one.
+description: Explain how a feature works, with examples, diagrams, how to run it, inputs, outputs, errors, logs, and critical steps. Writes Markdown, or HTML when that is easier to read. Use when the user types /describe, or asks for written documentation of a feature. Do not use for a question about how something works: answer that in the chat.
 ---
 
 # Describe
